@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Exchat Clan Method</title>
+
+<style>
+body { font-family: Arial; background:#4307e7; padding:20px; }
+.container {
+    max-width:600px; margin:auto; background:white;
+    padding:25px; border-radius:10px;
+    box-shadow:0 4px 10px rgba(0,0,0,0.1);
+}
+label { display:block; margin-top:15px; font-weight:bold; }
+input, textarea, select {
+    width:100%; padding:10px; margin-top:5px;
+    border-radius:6px; border:1px solid #ccc;
+}
+textarea { height:120px; }
+button {
+    margin-top:20px; width:100%; padding:12px;
+    background:#4307e7; color:white; border:none;
+    border-radius:6px; cursor:pointer;
+}
+.preview img { max-width:100%; margin-top:10px; }
+.error { color:red; display:none; text-align:center; }
+</style>
+</head>
+
+<body>
+
+<div class="container">
+<h2>Exchat Clan</h2>
+
+<form id="form">
+    <label>Your Email</label>
+    <input type="email" id="email" required>
+
+    <label>Reported Username / ID</label>
+    <input type="text" id="target" required>
+
+    <label>Type</label>
+    <select id="type" required>
+        <option value="">Select...</option>
+        <option>Spam</option>
+        <option>Harassment</option>
+        <option>Scam</option>
+        <option>Pornography</option>
+        <option>Copyright</option>
+        <option>Fakeaccount</option>
+        <option>Violence</option>
+        <option>Terrorism</option>
+        <option>Impersonation</option>
+    </select>
+
+    <label>Description</label>
+    <textarea id="desc" required></textarea>
+
+    <label>Evidence (file name only)</label>
+    <input type="file" id="file">
+
+    <div class="preview" id="preview"></div>
+
+    <button type="submit">Prepare Email</button>
+
+    <div class="error" id="err">Fill all required fields</div>
+</form>
+</div>
+
+<script>
+const fileInput = document.getElementById("file");
+const preview = document.getElementById("preview");
+
+fileInput.addEventListener("change", () => {
+    preview.innerHTML = "";
+    const f = fileInput.files[0];
+    if (!f) return;
+
+    if (f.type.startsWith("image/")) {
+        const img = document.createElement("img");
+        img.src = URL.createObjectURL(f);
+        preview.appendChild(img);
+    } else {
+        preview.innerHTML = `<p>${f.name}</p>`;
+    }
+});
+
+document.getElementById("form").addEventListener("submit", e => {
+    e.preventDefault();
+
+    const email = document.getElementById("email").value.trim();
+    const target = document.getElementById("target").value.trim();
+    const type = document.getElementById("type").value;
+    const desc = document.getElementById("desc").value.trim();
+    const file = fileInput.files[0];
+
+    if (!email || !target || !type || !desc) {
+        document.getElementById("err").style.display = "block";
+        return;
+    }
+
+    const subject = encodeURIComponent("URGENT: Multiple ToS Violations by User ID ${target} - Harassment + Non-Consensual Image Sharing + Defamation");
+    const body = encodeURIComponent(
+`Reporter Details :
+Contact Email: ${email}
+
+Reported User :
+Username/Id: ${target}
+Report Sequence: ${type}
+
+Description:
+${desc}
+
+Evidence file: ${file ? file.name : "None"}
+Telegram Username:[Your Username]
+Telegram User ID: [Your ID]
+`
+    );
+
+    // Opens user's email client (user must send manually)
+    window.location.href = `mailto:abuse@telegram.org,dsa@telegram.org,support@telegram.org, report@telegram.org, privacy@telegram.org, dmca@telegram.org, abuse@telegram.org, noreply@telegram.org, sms@telegram.org, login@stel.com, security@telegram.org, press@telegram.org, business@telegram.org, developers@telegram.org, stopdrugs@telegram.org, copyright@telegram.org, stopca@telegram.org, noc@telegram.org, StopCA@telegram.org, recovery@telegram.org, recover@telegram.org, suporte@telegram.org, gdpr@telegram.org, legal@telegram.org, spam@telegram.org, contact@telegram.org, admin@telegram.org, info@telegram.org, feedback@telegram.org, help@telegram.org, phishing@telegram.org?subject=${subject}&body=${body}`;
+});
+</script>
+
+</body>
+</html>
